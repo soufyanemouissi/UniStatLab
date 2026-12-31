@@ -1,0 +1,150 @@
+name: UniStatLab CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Display Python version
+        run: python --version
+
+      - name: Install package in editable mode
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install --editable .
+
+      - name: Run package foundation tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Install build frontend
+        run: python -m pip install build
+
+      - name: Build distributions
+        run: python -m build --sdist --wheel
+
+      - name: Verify distribution contents
+        run: |
+          python - <<'PY'
+          from email.parser import Parser
+          from pathlib import Path
+          import tarfile
+          import zipfile
+
+          dist_dir = Path("dist")
+          sdist_files = list(dist_dir.glob("*.tar.gz"))
+          wheel_files = list(dist_dir.glob("*.whl"))
+
+          assert len(sdist_files) == 1, (
+              f"Expected one source distribution, found {len(sdist_files)}"
+          )
+
+          assert len(wheel_files) == 1, (
+              f"Expected one wheel, found {len(wheel_files)}"
+          )
+
+          with tarfile.open(sdist_files[0], "r:gz") as archive:
+              sdist_names = archive.getnames()
+
+          required_sdist = (
+              "/CITATION.cff",
+              "/LICENSE",
+              "/MANIFEST.in",
+              "/README.md",
+              "/pyproject.toml",
+              "/src/unistatlab/__init__.py",
+              "/tests/test_package.py",
+          )
+
+          missing_sdist = [
+              item
+              for item in required_sdist
+              if not any(name.endswith(item) for name in sdist_names)
+          ]
+
+          assert not missing_sdist, (
+              f"Missing from source distribution: {missing_sdist}"
+          )
+
+          print("PASS: Source distribution contents")
+
+          with zipfile.ZipFile(wheel_files[0]) as archive:
+              wheel_names = archive.namelist()
+
+              metadata_file = next(
+                  (
+                      name
+                      for name in wheel_names
+                      if name.endswith(".dist-info/METADATA")
+                  ),
+                  None,
+              )
+
+              assert metadata_file is not None, (
+                  "Wheel metadata file is missing."
+              )
+
+              metadata = Parser().parsestr(
+                  archive.read(metadata_file).decode("utf-8")
+              )
+
+          required_wheel = (
+              "unistatlab/__init__.py",
+              ".dist-info/licenses/LICENSE",
+              ".dist-info/METADATA",
+              ".dist-info/WHEEL",
+          )
+
+          missing_wheel = [
+              item
+              for item in required_wheel
+              if not any(name.endswith(item) for name in wheel_names)
+          ]
+
+          assert not missing_wheel, (
+              f"Missing from wheel: {missing_wheel}"
+          )
+
+          expected_metadata = {
+              "Name": "unistatlab",
+              "Version": "0.1.0.dev0",
+              "Requires-Python": ">=3.11",
+              "License-Expression": "Apache-2.0",
+          }
+
+          for field, expected_value in expected_metadata.items():
+              actual_value = metadata.get(field)
+
+              assert actual_value == expected_value, (
+                  f"Invalid {field}: expected {expected_value!r}, "
+                  f"received {actual_value!r}"
+              )
+
+              print(f"PASS: Wheel metadata - {field}")
+
+          print("PASS: Wheel distribution contents")
+          PY
