@@ -38,7 +38,7 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install --editable .
 
-      - name: Run package foundation tests
+      - name: Run unit tests
         run: python -m unittest discover -s tests -v
 
       - name: Install build frontend
@@ -77,6 +77,9 @@ jobs:
               "/README.md",
               "/pyproject.toml",
               "/src/unistatlab/__init__.py",
+              "/src/unistatlab/data/__init__.py",
+              "/src/unistatlab/data/validation.py",
+              "/tests/test_data_validation.py",
               "/tests/test_package.py",
           )
 
@@ -114,6 +117,8 @@ jobs:
 
           required_wheel = (
               "unistatlab/__init__.py",
+              "unistatlab/data/__init__.py",
+              "unistatlab/data/validation.py",
               ".dist-info/licenses/LICENSE",
               ".dist-info/METADATA",
               ".dist-info/WHEEL",
@@ -175,14 +180,28 @@ jobs:
           from pathlib import Path
           import os
           import unistatlab
+          import unistatlab.data.validation as validation
+
+          from unistatlab.data.validation import (
+              MissingDataError,
+              NonFiniteValueError,
+              validate_numeric_matrix,
+          )
 
           target = Path(os.environ["UNISTATLAB_TEST_TARGET"]).resolve()
-          module_path = Path(unistatlab.__file__).resolve()
+          package_path = Path(unistatlab.__file__).resolve()
+          module_path = Path(validation.__file__).resolve()
           dist = distribution("unistatlab")
 
-          assert module_path.is_relative_to(target), (
-              f"Unexpected import location: {module_path}"
+          assert package_path.is_relative_to(target), (
+              f"Unexpected package import location: {package_path}"
           )
+
+          assert module_path.is_relative_to(target), (
+              f"Unexpected validation module location: {module_path}"
+          )
+
+          assert validation.validate_numeric_matrix is validate_numeric_matrix
 
           assert version("unistatlab") == "0.1.0.dev0"
 
@@ -194,22 +213,75 @@ jobs:
 
           assert dist.metadata.get("Requires-Python") == ">=3.11"
 
-          files = dist.files or []
+          files = {
+              str(item).replace("\\", "/")
+              for item in (dist.files or ())
+          }
 
-          assert any(
-              str(item).endswith("licenses/LICENSE")
+          required_installed_files = {
+              "unistatlab/data/__init__.py",
+              "unistatlab/data/validation.py",
+          }
+
+          missing_installed_files = sorted(
+              required_installed_files - files
+          )
+
+          assert not missing_installed_files, (
+              f"Missing installed package files: "
+              f"{missing_installed_files}"
+          )
+
+          license_present = any(
+              item.endswith("licenses/LICENSE")
               for item in files
-          ), "Installed LICENSE file is missing."
+          )
+
+          assert license_present, "Installed LICENSE file is missing."
+
+          # Verify valid numerical matrix input.
+          assert validate_numeric_matrix([[1, 2], [3, 4]]) == (2, 2)
+
+          # Verify missing-value rejection.
+          try:
+              validate_numeric_matrix([[1, None]])
+          except MissingDataError:
+              pass
+          else:
+              raise AssertionError(
+                  "Missing values were not rejected."
+              )
+
+          # Verify positive infinity rejection.
+          try:
+              validate_numeric_matrix([[float("inf")]])
+          except NonFiniteValueError:
+              pass
+          else:
+              raise AssertionError(
+                  "Positive infinity was not rejected."
+              )
+
+          # Verify negative infinity rejection.
+          try:
+              validate_numeric_matrix([[float("-inf")]])
+          except NonFiniteValueError:
+              pass
+          else:
+              raise AssertionError(
+                  "Negative infinity was not rejected."
+              )
 
           print("PASS: Isolated package import")
-          print("PASS: Package version")
-          print("PASS: Package documentation")
-          print("PASS: Apache-2.0 metadata")
-          print("PASS: Python requirement")
+          print("PASS: Data validation module import")
+          print("PASS: Installed module paths")
+          print("PASS: Installed package files")
+          print("PASS: Package version and metadata")
           print("PASS: License file")
-
-          print("Imported module:", module_path)
-          print("Installed version:", version("unistatlab"))
+          print("PASS: Valid matrix validation")
+          print("PASS: Missing-value rejection")
+          print("PASS: Positive infinity rejection")
+          print("PASS: Negative infinity rejection")
           '''
 
           distributions = (
