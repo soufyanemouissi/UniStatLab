@@ -669,7 +669,21 @@ and location reporting. They do not constitute
 exhaustive verification of every possible
 Python object or runtime mutation scenario.
 
-### 11.8 Distribution Verification Tests
+### 11.8 Boundary Cases and Regression-Test Status
+
+The current unit test suite covers selected boundary and error-ordering cases, including:
+
+- Minimum valid dimensions, through single-cell and single-observation matrices.
+- Very large Python integer values.
+- Negative and zero floating-point values.
+- Multiple invalid cell values, with deterministic first-error selection.
+- Structural error precedence.
+
+The current suite does not separately test negative or zero integer values, although the general input contract permits these values. Dedicated tests for these integer boundary cases remain planned.
+
+No defect-specific regression test is currently recorded. The deterministic error-ordering tests verify repeatable error selection; they do not demonstrate protection against recurrence of a previously fixed defect. When a specific defect is identified and fixed, a regression test reproducing that defect should be added and retained.
+
+### 11.9 Distribution Verification Tests
 
 The CI workflow additionally verifies:
 
