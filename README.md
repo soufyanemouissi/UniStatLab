@@ -17,6 +17,7 @@ The planned development areas include:
 - Correspondence Analysis (CA / AFC).
 - Numerical and computational methods.
 - Reproducible mathematical and statistical experiments.
+- Practical applications and case studies based on traceable, appropriately licensed datasets.
 
 ## Scientific Principles
 
@@ -25,15 +26,26 @@ UniStatLab is developed around the following principles:
 - Mathematical transparency and rigorous definitions.
 - Reliable numerical implementation.
 - Reproducibility of computational results.
-- Automated testing and independent validation.
+- Automated testing and systematic scientific validation.
 - Clear documentation of assumptions and limitations.
+- Practical applications with documented data provenance, preprocessing, results, interpretations, and limitations.
 - Separation between scientific computing and user interfaces.
 
 ## Architecture
 
-The project is intended to provide a modular Python-based scientific computing core.
+UniStatLab is designed as a modular Python scientific software package with a clearly separated architecture.
 
-Optional interfaces and applications will be developed separately from the core library to preserve flexibility and reusability.
+The planned architecture distinguishes:
+
+- Core data structures and validation.
+- Statistical and mathematical methods.
+- Numerical computing components.
+- Results, diagnostics, and scientific reporting.
+- Testing and validation infrastructure.
+
+Optional interfaces and applications will remain separate from the scientific core to preserve flexibility, maintainability, and reusability.
+
+The detailed proposed architecture is documented in [`docs/architecture.md`](docs/architecture.md).
 
 ## Languages
 
@@ -47,24 +59,35 @@ The planned user-facing languages are:
 
 UniStatLab is currently in its initial development stage.
 
+The project foundation has been established, and the proposed scientific architecture and initial software verification procedures are documented.
+
 The methods and capabilities described in this README represent the planned project scope. They should not be interpreted as implemented, tested, or scientifically validated features.
 
 Implementation will proceed incrementally, beginning with mathematical specifications and software foundations.
+
+For further details, see:
+
+- [`docs/architecture.md`](docs/architecture.md)
+- [`docs/testing.md`](docs/testing.md)
 
 ## Development Roadmap
 
 1. Establish project architecture and scientific specifications.
 2. Develop the data processing and statistical foundations.
-3. Implement and validate PCA.
-4. Implement and validate Correspondence Analysis.
+3. Implement and validate PCA, including a documented practical application.
+4. Implement and validate Correspondence Analysis, including a documented practical application.
 5. Build testing, benchmarking, and reproducibility tools.
 6. Develop documentation, examples, and optional interfaces.
 
 ## Research and Citation
 
-Citation metadata is provided in the `CITATION.cff` file.
+Citation metadata is provided in the [`CITATION.cff`](CITATION.cff) file.
+
+The project includes a documented software testing and verification report in [`docs/testing.md`](docs/testing.md).
 
 Stable software releases will be archived with version-specific citation metadata and persistent identifiers when they are ready for public distribution.
+
+No release-specific DOI is currently claimed.
 
 ## License
 
