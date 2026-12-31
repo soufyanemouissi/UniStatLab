@@ -1,6 +1,6 @@
 # UniStatLab
 
-An open-source research platform for applied mathematics, statistical computing, data analysis, principal component analysis, and correspondence analysis.
+UniStatLab is an open-source scientific software project in its initial development stage, intended to provide a modular environment for applied mathematics, statistical computing, and multivariate data analysis. Its planned methods include Principal Component Analysis (PCA) and Correspondence Analysis (CA/AFC).
 
 ## Vision
 
@@ -66,4 +66,6 @@ Formal citation metadata and versioned research releases will be added as the pr
 
 ## License
 
-The project license will be specified in the repository before the first software release.
+UniStatLab is distributed under the Apache License, Version 2.0.
+
+See the [LICENSE](LICENSE) file for the complete license text.
