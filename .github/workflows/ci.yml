@@ -14,7 +14,7 @@ jobs:
   test:
     name: Tests (Python ${{ matrix.python-version }})
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
 
     strategy:
       fail-fast: false
@@ -147,4 +147,120 @@ jobs:
               print(f"PASS: Wheel metadata - {field}")
 
           print("PASS: Wheel distribution contents")
+          PY
+
+      - name: Install and verify distributions in isolated targets
+        run: |
+          python - <<'PY'
+          import os
+          import shutil
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          dist_dir = Path("dist")
+          wheel_files = list(dist_dir.glob("*.whl"))
+          sdist_files = list(dist_dir.glob("*.tar.gz"))
+
+          assert len(wheel_files) == 1, (
+              f"Expected one wheel, found {len(wheel_files)}"
+          )
+
+          assert len(sdist_files) == 1, (
+              f"Expected one source distribution, found {len(sdist_files)}"
+          )
+
+          verification_code = r'''
+          from importlib.metadata import distribution, version
+          from pathlib import Path
+          import os
+          import unistatlab
+
+          target = Path(os.environ["UNISTATLAB_TEST_TARGET"]).resolve()
+          module_path = Path(unistatlab.__file__).resolve()
+          dist = distribution("unistatlab")
+
+          assert module_path.is_relative_to(target), (
+              f"Unexpected import location: {module_path}"
+          )
+
+          assert version("unistatlab") == "0.1.0.dev0"
+
+          assert unistatlab.__doc__ == (
+              "Core Python package for UniStatLab."
+          )
+
+          assert dist.metadata.get("License-Expression") == "Apache-2.0"
+
+          assert dist.metadata.get("Requires-Python") == ">=3.11"
+
+          files = dist.files or []
+
+          assert any(
+              str(item).endswith("licenses/LICENSE")
+              for item in files
+          ), "Installed LICENSE file is missing."
+
+          print("PASS: Isolated package import")
+          print("PASS: Package version")
+          print("PASS: Package documentation")
+          print("PASS: Apache-2.0 metadata")
+          print("PASS: Python requirement")
+          print("PASS: License file")
+
+          print("Imported module:", module_path)
+          print("Installed version:", version("unistatlab"))
+          '''
+
+          distributions = (
+              ("wheel", wheel_files[0]),
+              ("source", sdist_files[0]),
+          )
+
+          for label, archive_path in distributions:
+              target_dir = Path("/tmp") / f"unistatlab-{label}-install"
+
+              shutil.rmtree(target_dir, ignore_errors=True)
+              target_dir.mkdir(parents=True)
+
+              print(
+                  f"\nInstalling {label} distribution: {archive_path.name}"
+              )
+
+              subprocess.run(
+                  [
+                      sys.executable,
+                      "-m",
+                      "pip",
+                      "install",
+                      "--no-deps",
+                      "--target",
+                      str(target_dir),
+                      str(archive_path),
+                  ],
+                  check=True,
+              )
+
+              env = os.environ.copy()
+              env["PYTHONPATH"] = str(target_dir)
+              env["UNISTATLAB_TEST_TARGET"] = str(target_dir)
+
+              result = subprocess.run(
+                  [
+                      sys.executable,
+                      "-S",
+                      "-c",
+                      verification_code,
+                  ],
+                  cwd="/tmp",
+                  env=env,
+                  capture_output=True,
+                  text=True,
+                  check=True,
+              )
+
+              print(result.stdout, end="")
+              print(f"PASS: {label} isolated installation")
+
+          print("\nPASS: All distribution installation checks")
           PY
