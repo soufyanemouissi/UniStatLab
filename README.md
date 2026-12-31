@@ -62,7 +62,9 @@ Implementation will proceed incrementally, beginning with mathematical specifica
 
 ## Research and Citation
 
-Formal citation metadata and versioned research releases will be added as the project matures.
+Citation metadata is provided in the `CITATION.cff` file.
+
+Stable software releases will be archived with version-specific citation metadata and persistent identifiers when they are ready for public distribution.
 
 ## License
 
