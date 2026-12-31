@@ -61,7 +61,15 @@ UniStatLab is currently in its initial development stage.
 
 The project foundation has been established, and the proposed scientific architecture and initial software verification procedures are documented.
 
-The methods and capabilities described in this README represent the planned project scope. They should not be interpreted as implemented, tested, or scientifically validated features.
+The scientific methods listed in the Scientific Scope
+and Development Roadmap are planned capabilities.
+They have not yet been implemented, tested, or
+scientifically validated.
+
+The existing package foundation has undergone
+initial software verification. The scope and results
+of these checks are documented in
+[`docs/testing.md`](docs/testing.md).
 
 Implementation will proceed incrementally, beginning with mathematical specifications and software foundations.
 
