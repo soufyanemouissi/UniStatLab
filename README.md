@@ -59,19 +59,19 @@ The planned user-facing languages are:
 
 UniStatLab is currently in its initial development stage.
 
-The project foundation has been established, and the proposed scientific architecture and initial software verification procedures are documented.
-
-The scientific methods listed in the Scientific Scope
-and Development Roadmap are planned capabilities.
-They have not yet been implemented, tested, or
-scientifically validated.
-
-The existing package foundation has undergone
-initial software verification. The scope and results
-of these checks are documented in
+The initial Python package foundation has been established
+and has undergone software verification. The scope and
+results of these checks are documented in
 [`docs/testing.md`](docs/testing.md).
 
-Implementation will proceed incrementally, beginning with mathematical specifications and software foundations.
+The scientific methods listed in the Scientific Scope
+and Development Roadmap remain planned capabilities.
+They have not yet been implemented and therefore have
+not undergone method-specific testing or scientific
+validation.
+
+Implementation will proceed incrementally, beginning
+with mathematical specifications and software foundations.
 
 For further details, see:
 
