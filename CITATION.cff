@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+
+message: "If you use UniStatLab, please cite it using the metadata in this file."
+
+title: "UniStatLab"
+
+type: software
+
+abstract: >-
+  UniStatLab is an open-source scientific software project currently in its
+  initial development stage. It is intended to provide a modular environment
+  for applied mathematics, statistical computing, and multivariate data
+  analysis. Planned methods include Principal Component Analysis (PCA) and
+  Correspondence Analysis (CA/AFC).
+
+authors:
+  - family-names: "Mouissi"
+    given-names: "Soufyane"
+    orcid: "https://orcid.org/0009-0006-4306-8314"
+
+license: "Apache-2.0"
+
+repository-code: "https://github.com/soufyanemouissi/UniStatLab"
+
+url: "https://github.com/soufyanemouissi/UniStatLab"
+
+keywords:
+  - "applied mathematics"
+  - "statistical computing"
+  - "multivariate data analysis"
+  - "principal component analysis"
+  - "correspondence analysis"
+  - "scientific software"
+  - "reproducible research"
