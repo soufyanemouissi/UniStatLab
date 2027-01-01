@@ -908,9 +908,11 @@ The recorded workflow results include:
 | #10 | `1f4d971` | Post-merge verification on `main` | Success |
 | #11 | Pull Request #2 | Expanded distribution verification | Success |
 | #12 | `6740c91` | Post-merge verification on `main` | Success |
+| #16 | `ae27c31` | Documentation-related push to `main` | Success |
 
-The final recorded run, CI #12, completed
-successfully on `main`.
+CI run #16 completed successfully on `main`.
+It is a later documentation-related run and does not
+replace the historical implementation verification record.
 
 Its configured Python matrix comprised:
 
@@ -1026,7 +1028,14 @@ the main UniStatLab repository.
 Its current automated unit test and distribution
 verification procedures have passed through
 GitHub Actions on Python 3.11, 3.12, 3.13,
-and 3.14.
+and 3.14, for the source revisions recorded above.
+
+A subsequent local verification on revision `9ffa9ad`
+added dedicated tests for zero and negative built-in
+integers and strengthened the negative-infinity error
+location assertion. The complete local suite passed
+with 37 tests on Python 3.13. This revision has not yet
+been verified by GitHub Actions.
 
 The following capabilities remain future work:
 

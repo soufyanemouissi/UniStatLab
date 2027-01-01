@@ -2,7 +2,7 @@
 # UniStatLab — Software Testing and Verification Report
 
 **Report status:** Updated verification record
-**Report date:** 2026-12-31
+**Report date:** 2027-01-01
 **Project:** UniStatLab
 **Python distribution:** `unistatlab`
 **Development version:** `0.1.0.dev0`
@@ -923,8 +923,12 @@ workflow had been merged into `main`.
 
 ### 12.9 Continuous Integration Conclusion
 
-The recorded CI history includes twelve
-successful workflow runs.
+The historical CI record includes twelve
+successful workflow runs through run #12.
+
+A subsequent documentation-related push to `main`
+triggered CI run #16 on commit `ae27c31`.
+The run completed successfully on 2027-01-01.
 
 The first runs established the package
 foundation and distribution build procedures.
@@ -944,6 +948,25 @@ associated with each run.
 They do not establish the correctness of
 scientific algorithms that have not yet
 been implemented.
+
+### 12.10 Subsequent Local Verification
+
+After CI run #16, additional verification was
+performed locally on source revision `9ffa9ad0d7e28c8df35d39916fb70b1be197c1e6`.
+
+The recorded local checks on Python 3.13 included:
+
+- 37 unit tests executed successfully.
+- Source Distribution and Wheel built successfully.
+- Required package files and distribution metadata inspected.
+- Both distribution formats installed into separate isolated target directories.
+- Installed package and validation module imports verified.
+- Representative valid, missing-value, and non-finite-value cases executed successfully.
+- `CITATION.cff` validated successfully using `cffconvert` against schema version 1.2.0.
+
+These are local verification results, not GitHub Actions results.
+Revision `9ffa9ad` had not been pushed to the remote repository
+at the time of this report update. No CI result is claimed for it.
 
 ## 13. Consolidated Verification Results
 
@@ -973,6 +996,11 @@ verification procedures.
 | Missing-value functional check | Passed in updated CI runs |
 | Positive infinity functional check | Passed in updated CI runs |
 | Negative infinity functional check | Passed in updated CI runs |
+| Local unit test suite on revision `9ffa9ad` (Python 3.13) | 37/37 passed |
+| Local Source Distribution build | Passed |
+| Local Wheel build | Passed |
+| Local isolated installation and functional checks for both distributions | Passed |
+| Local `CITATION.cff` schema validation | Passed |
 | CI run #1 | Success |
 | CI run #2 | Success |
 | CI runs #3–#8 | Success |
@@ -980,8 +1008,9 @@ verification procedures.
 | CI run #10 — Post-merge #1 | Success |
 | CI run #11 — Pull Request #2 | Success |
 | CI run #12 — Post-merge #2 | Success |
+| CI run #16 — Documentation update (`ae27c31`) | Success |
 | Configured Python matrix | 3.11–3.14 |
-| Final recorded post-merge CI run | Success |
+| Latest recorded successful CI run — documentation update (`ae27c31`, #16) | Success |
 
 An earlier version of this report recorded
 Python syntax compilation as passed.
@@ -1194,12 +1223,17 @@ in isolated target directories, import the
 Data Validation module, and execute
 representative validation cases.
 
-The recorded GitHub Actions history includes
-successful workflow runs through run #12.
+The historical CI record includes successful runs through #12.
+A subsequent push to `main`, associated with documentation
+commit `ae27c31`, completed successfully as CI run #16
+(run ID `53062295721`).
 
-The final recorded post-merge execution
-on `main`, associated with commit `6740c91`,
-completed successfully.
+Subsequent local verification was performed on
+revision `9ffa9ad`, including 37 passing unit tests,
+distribution builds, isolated installations, and
+representative functional checks on Python 3.13.
+This revision had not yet been pushed, so these
+results are not GitHub Actions results.
 
 These results establish the successful
 execution of the documented software
