@@ -53,6 +53,12 @@ class TestValidateNumericMatrixValidInputs(unittest.TestCase):
     def test_accepts_single_cell_matrix(self):
         self.assertEqual(validate_numeric_matrix([[7]]), (1, 1))
 
+    def test_accepts_zero_integer(self):
+        self.assertEqual(validate_numeric_matrix([[0]]), (1, 1))
+
+    def test_accepts_negative_integer(self):
+        self.assertEqual(validate_numeric_matrix([[-1]]), (1, 1))
+
     def test_accepts_single_observation_matrix(self):
         self.assertEqual(validate_numeric_matrix([[1, 2.5, -3]]), (1, 3))
 
@@ -210,8 +216,13 @@ class TestValidateNumericMatrixNonFiniteValues(unittest.TestCase):
         )
 
     def test_rejects_negative_infinity(self):
-        with self.assertRaises(NonFiniteValueError):
-            validate_numeric_matrix([[float("-inf")]])
+        with self.assertRaises(NonFiniteValueError) as context:
+            validate_numeric_matrix([[1], [float("-inf")]])
+
+        self.assertRegex(
+            str(context.exception),
+            r"(?i)row 1, column 0",
+        )
 
 
 class TestValidateNumericMatrixDataIntegrity(unittest.TestCase):

@@ -1157,7 +1157,6 @@ have not yet been completed:
 - Correspondence Analysis implementation.
 - Unit and integration testing of scientific modules.
 - Numerical accuracy and stability testing.
-- Add explicit unit tests for negative and zero integer inputs.
 - Add defect-specific regression tests when a Data Validation defect is identified and fixed.
 - Regression testing for future scientific modules.
 - Independent reference implementation comparisons.
